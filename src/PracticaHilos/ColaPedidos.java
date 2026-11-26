@@ -5,12 +5,18 @@ import java.util.Queue;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class ColaPedidos {
-    Queue<String> cola = new LinkedList<>();
-    AtomicInteger procesados = new AtomicInteger();
-    public void obtenerSiguientePedido() {
-        while (true) {
-            cola.poll();
-            procesados.incrementAndGet();
+    static Queue<String> cola = new LinkedList<>();
+    static AtomicInteger procesados = new AtomicInteger();
+    static public void añadirPedidos() {
+        for (int i = 1; i < 101; i++) {
+            cola.offer("Pedido #" + i);
         }
+    }
+    static  String obtenerSiguientePedido() {
+        return cola.poll();
+    }
+
+    static void registrarPedidoTerminado() {
+        procesados.incrementAndGet();
     }
 }
